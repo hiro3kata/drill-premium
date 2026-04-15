@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>情報Ⅰ 文系最速攻略ドリル【有料版・全30問】</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;700;900&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:      #07080f;
+  --s1:      #0e1018;
+  --s2:      #13151f;
+  --border:  #1f2235;
+  --accent:  #7c6af7;
+  --acc2:    #5548d9;
+  --gold:    #f5c842;
+  --green:   #34d98b;
+  --red:     #f0506e;
+  --cyan:    #38bdf8;
+  --text:    #e2e4f0;
+  --muted:   #6b7099;
+  --glow-p:  0 0 24px rgba(124,106,247,0.4);
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+
+body{
+  font-family:'Zen Kaku Gothic New',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+
+/* ── 背景装飾 ── */
+body::before{
+  content:'';position:fixed;inset:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 80% 10%, rgba(124,106,247,0.07) 0%, transparent 60%),
+    radial-gradient(ellipse 40% 30% at 10% 80%, rgba(56,189,248,0.05) 0%, transparent 60%);
+  pointer-events:none;z-index:0;
+}
+body::after{
+  content:'';position:fixed;inset:0;
+  background-image:
+    linear-gradient(rgba(124,106,247,0.03) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(124,106,247,0.03) 1px,transparent 1px);
+  background-size:50px 50px;
+  pointer-events:none;z-index:0;
+}
+
+.wrap{position:relative;z-index:1;max-width:540px;margin:0 auto;padding:20px 16px 100px;}
+
+/* ── ヘッダー ── */
+.header{text-align:center;padding:28px 0 22px;animation:fadeDown .6s ease both;}
+.header .badge{
+  display:inline-block;
+  background:linear-gradient(135deg,var(--acc2),var(--accent));
+  color:#fff;font-size:.68em;font-weight:900;
+  letter-spacing:.15em;padding:5px 16px;border-radius:20px;
+  margin-bottom:10px;text-transform:uppercase;
+  box-shadow:var(--glow-p);
+}
+.header h1{
+  font-size:1.5em;font-weight:900;line-height:1.3;
+  background:linear-gradient(135deg,#fff 0%,var(--accent) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.header .sub{font-size:.78em;color:var(--muted);margin-top:6px;}
+
+/* ── カテゴリ選択 ── */
+#cat-select-screen{animation:fadeUp .5s ease both;}
+.cat-title{
+  font-size:.72em;letter-spacing:.2em;color:var(--accent);
+  text-transform:uppercase;margin-bottom:14px;text-align:center;
+}
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:20px;}
+.cat-btn{
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:14px;padding:16px 12px;
+  cursor:pointer;text-align:center;
+  transition:border-color .2s,transform .15s,box-shadow .2s;
+  font-family:'Zen Kaku Gothic New',sans-serif;
+}
+.cat-btn:hover{border-color:var(--accent);transform:translateY(-2px);box-shadow:var(--glow-p);}
+.cat-btn.selected{border-color:var(--accent);background:rgba(124,106,247,.12);box-shadow:var(--glow-p);}
+.cat-btn .icon{font-size:1.6em;margin-bottom:6px;}
+.cat-btn .name{font-size:.82em;font-weight:700;color:var(--text);}
+.cat-btn .cnt{font-size:.7em;color:var(--muted);margin-top:2px;}
+.btn-start-wrap{text-align:center;}
+.btn-start{
+  background:linear-gradient(135deg,var(--acc2),var(--accent));
+  color:#fff;border:none;padding:16px 48px;
+  border-radius:12px;cursor:pointer;font-weight:900;
+  font-family:'Zen Kaku Gothic New',sans-serif;font-size:1em;
+  box-shadow:var(--glow-p);transition:opacity .15s,transform .1s;
+  letter-spacing:.05em;
+}
+.btn-start:hover{opacity:.88;transform:translateY(-2px);}
+.btn-start:disabled{opacity:.4;cursor:not-allowed;transform:none;}
+.select-hint{font-size:.75em;color:var(--muted);margin-top:10px;}
+
+/* ── HUD ── */
+.hud{display:flex;gap:8px;margin-bottom:16px;animation:fadeDown .5s .1s ease both;}
+.hud-item{flex:1;background:var(--s1);border:1px solid var(--border);border-radius:12px;padding:11px 6px;text-align:center;}
+.hud-item .val{font-family:'JetBrains Mono',monospace;font-size:1.6em;font-weight:700;line-height:1;}
+.hud-item .lbl{font-size:.6em;color:var(--muted);margin-top:3px;letter-spacing:.05em;}
+.hv-correct .val{color:var(--green);}
+.hv-wrong .val  {color:var(--red);}
+.hv-score .val  {color:var(--gold);}
+.hv-q .val      {color:var(--cyan);}
+
+/* ── クイズカード ── */
+.card{
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:18px;padding:24px 20px;
+  position:relative;overflow:hidden;
+  animation:fadeUp .5s .15s ease both;
+}
+.card::before{
+  content:'';position:absolute;top:-80px;right:-80px;
+  width:220px;height:220px;
+  background:radial-gradient(circle,rgba(124,106,247,0.07),transparent 70%);
+  pointer-events:none;
+}
+
+.prog-label{font-size:.68em;color:var(--muted);text-align:right;margin-bottom:6px;letter-spacing:.04em;}
+.prog-bar-bg{height:4px;background:var(--border);border-radius:99px;margin-bottom:18px;overflow:hidden;}
+.prog-bar-fill{height:100%;background:linear-gradient(90deg,var(--acc2),var(--accent));border-radius:99px;transition:width .5s ease;box-shadow:var(--glow-p);}
+
+.cat-pill{
+  display:inline-flex;align-items:center;gap:5px;
+  font-size:.68em;font-weight:700;letter-spacing:.08em;
+  padding:4px 12px;border-radius:20px;margin-bottom:14px;
+  background:rgba(124,106,247,.12);color:var(--accent);
+  border:1px solid rgba(124,106,247,.3);
+}
+
+.q-text{
+  font-size:1.05em;font-weight:700;line-height:1.9;
+  color:#eef0ff;min-height:80px;margin-bottom:20px;
+  border-left:3px solid var(--accent);padding-left:14px;
+}
+.q-text code{
+  font-family:'JetBrains Mono',monospace;
+  background:#060610;padding:2px 6px;border-radius:4px;
+  font-size:.92em;color:var(--cyan);
+}
+
+/* タイマー */
+.timer-wrap{margin-bottom:16px;}
+.timer-bg{height:6px;background:var(--border);border-radius:99px;overflow:hidden;margin-bottom:5px;}
+.timer-bar{height:100%;border-radius:99px;transition:width 1s linear,background 1s linear;}
+.timer-txt{font-family:'JetBrains Mono',monospace;font-size:.75em;color:var(--muted);text-align:right;}
+
+/* 選択肢 */
+.choices{display:flex;flex-direction:column;gap:8px;margin-bottom:14px;}
+.choice-btn{
+  background:var(--s2);border:2px solid var(--border);
+  border-radius:10px;padding:13px 16px;
+  cursor:pointer;text-align:left;
+  font-family:'Zen Kaku Gothic New',sans-serif;font-size:.95em;font-weight:700;
+  color:var(--text);transition:border-color .15s,background .15s,transform .1s;
+  display:flex;align-items:center;gap:10px;
+}
+.choice-btn:hover:not(:disabled){border-color:var(--accent);background:rgba(124,106,247,.1);transform:translateX(3px);}
+.choice-btn:disabled{cursor:not-allowed;}
+.choice-btn.correct-choice{border-color:var(--green);background:rgba(52,217,139,.12);color:var(--green);}
+.choice-btn.wrong-choice  {border-color:var(--red);  background:rgba(240,80,110,.12); color:var(--red);}
+.choice-label{
+  width:26px;height:26px;border-radius:50%;
+  background:var(--border);font-size:.8em;font-weight:900;
+  display:flex;align-items:center;justify-content:center;
+  flex-shrink:0;
+}
+
+/* テキスト入力 */
+.input-field{
+  width:100%;padding:14px 16px;font-size:1.1em;
+  font-family:'JetBrains Mono',monospace;font-weight:700;
+  background:var(--bg);color:var(--text);
+  border:2px solid var(--border);border-radius:10px;outline:none;
+  text-align:center;transition:border-color .2s,box-shadow .2s;
+  margin-bottom:12px;
+}
+.input-field:focus{border-color:var(--accent);box-shadow:var(--glow-p);}
+.input-field:disabled{opacity:.5;cursor:not-allowed;}
+
+/* ボタン */
+.btn{
+  width:100%;padding:14px;border:none;border-radius:10px;
+  cursor:pointer;font-weight:900;
+  font-family:'Zen Kaku Gothic New',sans-serif;font-size:1em;
+  transition:transform .1s,opacity .15s;margin-bottom:10px;
+  letter-spacing:.04em;
+}
+.btn:hover{opacity:.88;transform:translateY(-2px);}
+.btn:active{transform:translateY(0);}
+.btn-check{background:linear-gradient(135deg,var(--acc2),var(--accent));color:#fff;box-shadow:var(--glow-p);}
+.btn-next{background:var(--s2);color:var(--text);border:1px solid var(--border);display:none;}
+
+/* 結果 */
+.result-area{display:none;border-radius:12px;overflow:hidden;margin-top:6px;animation:fadeUp .3s ease;}
+.result-hdr{padding:13px 18px;font-weight:900;font-size:1em;display:flex;align-items:center;gap:8px;}
+.rh-correct{background:rgba(52,217,139,.13);color:var(--green);border:1px solid rgba(52,217,139,.3);border-bottom:none;}
+.rh-wrong  {background:rgba(240,80,110,.13); color:var(--red);  border:1px solid rgba(240,80,110,.3); border-bottom:none;}
+.result-exp{
+  padding:16px 18px;font-size:.87em;line-height:1.95;
+  background:var(--s2);color:var(--text);
+  border:1px solid var(--border);border-top:none;border-radius:0 0 12px 12px;
+}
+.step{display:flex;gap:8px;margin:4px 0;}
+.step-n{
+  width:20px;height:20px;background:var(--accent);color:#fff;
+  border-radius:50%;font-size:.7em;font-weight:900;
+  display:flex;align-items:center;justify-content:center;flex-shrink:0;margin-top:3px;
+}
+
+/* ── ファイナル ── */
+#final{display:none;text-align:center;animation:fadeUp .5s ease;}
+.final-badge{
+  display:inline-block;
+  background:linear-gradient(135deg,#aa8800,var(--gold));
+  color:#000;font-size:.7em;font-weight:900;
+  padding:5px 18px;border-radius:20px;margin-bottom:12px;
+  letter-spacing:.1em;
+}
+.final-score{
+  font-family:'JetBrains Mono',monospace;
+  font-size:3.8em;font-weight:700;color:var(--gold);
+  text-shadow:0 0 40px rgba(245,200,66,.5);line-height:1;
+  margin:12px 0;
+}
+.final-grade{font-size:1.1em;color:var(--muted);margin-bottom:20px;}
+.final-breakdown{
+  display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;
+  margin-bottom:20px;
+}
+.bd-item{
+  background:var(--s1);border:1px solid var(--border);
+  border-radius:12px;padding:12px 8px;text-align:center;
+}
+.bd-val{font-family:'JetBrains Mono',monospace;font-size:1.5em;font-weight:700;}
+.bd-lbl{font-size:.65em;color:var(--muted);margin-top:3px;}
+
+/* HOF */
+.hof-wrap{margin-top:24px;}
+.hof-ttl{
+  font-size:.7em;letter-spacing:.2em;color:var(--gold);
+  text-transform:uppercase;margin-bottom:12px;
+  display:flex;align-items:center;gap:8px;
+}
+.hof-ttl::before,.hof-ttl::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(245,200,66,.3));}
+.hof-ttl::after{transform:scaleX(-1);}
+.hof-row{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;background:var(--s1);
+  border:1px solid var(--border);border-radius:10px;
+  margin-bottom:6px;font-size:.87em;
+}
+.hof-rank{font-family:'JetBrains Mono',monospace;font-weight:700;width:28px;text-align:center;flex-shrink:0;}
+.r1{color:var(--gold);}.r2{color:#c0c0c0;}.r3{color:#cd7f32;}
+.hof-name{flex:1;font-weight:700;}
+.hof-sc{font-family:'JetBrains Mono',monospace;color:var(--gold);font-weight:700;}
+.hof-dt{color:var(--muted);font-size:.78em;}
+.hof-empty{color:var(--muted);font-size:.83em;padding:10px;text-align:center;}
+
+.name-row{display:flex;gap:8px;margin-top:14px;}
+.name-inp{
+  flex:1;padding:10px 14px;background:var(--bg);color:var(--text);
+  border:2px solid var(--border);border-radius:8px;
+  font-family:'Zen Kaku Gothic New',sans-serif;font-size:.93em;outline:none;
+}
+.name-inp:focus{border-color:var(--gold);}
+.btn-reg{
+  padding:10px 16px;
+  background:linear-gradient(135deg,#aa8800,var(--gold));
+  color:#000;border:none;border-radius:8px;cursor:pointer;
+  font-weight:900;font-family:'Zen Kaku Gothic New',sans-serif;
+  white-space:nowrap;transition:opacity .15s;
+}
+.btn-reg:hover{opacity:.85;}
+
+/* プロモ */
+.promo-wrap{margin-top:20px;display:flex;flex-direction:column;gap:8px;}
+.promo-card{
+  display:flex;align-items:center;gap:14px;
+  padding:14px 18px;border-radius:12px;text-decoration:none;
+  transition:transform .15s;cursor:pointer;
+}
+.promo-card:hover{transform:translateY(-2px);}
+.p-yt{background:linear-gradient(135deg,#1a0000,#2a0000);border:1px solid rgba(255,0,0,.25);}
+.p-bt{background:linear-gradient(135deg,#07001a,#0d0030);border:1px solid rgba(124,106,247,.3);}
+.p-icon{font-size:1.8em;flex-shrink:0;}
+.p-sub{font-size:.62em;color:var(--muted);letter-spacing:.1em;text-transform:uppercase;}
+.p-main{font-size:.9em;font-weight:700;color:var(--text);margin-top:2px;}
+.p-desc{font-size:.73em;color:var(--muted);margin-top:2px;}
+.p-arr{margin-left:auto;color:var(--muted);}
+
+.btn-retry{margin-top:14px;background:var(--s2);border:1px solid var(--border);color:var(--text);}
+.btn-back {margin-top:8px; background:transparent;border:1px solid var(--border);color:var(--muted);}
+
+/* アニメ */
+@keyframes fadeDown{from{opacity:0;transform:translateY(-16px);}to{opacity:1;transform:translateY(0);}}
+@keyframes fadeUp  {from{opacity:0;transform:translateY(14px);}to{opacity:1;transform:translateY(0);}}
+
+#confetti-canvas{position:fixed;inset:0;pointer-events:none;z-index:999;}
+</style>
+</head>
+<body>
+<canvas id="confetti-canvas"></canvas>
+<div class="wrap">
+
+  <!-- ヘッダー -->
+  <header class="header">
+    <div class="badge">⭐ Premium · 全30問</div>
+    <h1>情報Ⅰ 文系最速攻略ドリル</h1>
+    <div class="sub">データベース・アルゴリズム追加収録版</div>
+  </header>
+
+  <!-- カテゴリ選択 -->
+  <div id="cat-select-screen">
+    <div class="cat-title">▸ 挑戦するカテゴリを選ぶ（複数可）</div>
+    <div class="cat-grid" id="cat-grid"></div>
+    <div class="btn-start-wrap">
+      <button class="btn-start" id="start-btn" onclick="startQuiz()" disabled>スタート ▶</button>
+      <div class="select-hint">※ 1つ以上選択してください</div>
+    </div>
+  </div>
+
+  <!-- HUD -->
+  <div class="hud" id="hud" style="display:none;">
+    <div class="hud-item hv-q">
+      <div class="val" id="hv-q">1</div><div class="lbl">問目</div>
+    </div>
+    <div class="hud-item hv-correct">
+      <div class="val" id="hv-c">0</div><div class="lbl">正解</div>
+    </div>
+    <div class="hud-item hv-wrong">
+      <div class="val" id="hv-w">0</div><div class="lbl">不正解</div>
+    </div>
+    <div class="hud-item hv-score">
+      <div class="val" id="hv-s">0</div><div class="lbl">スコア</div>
+    </div>
+  </div>
+
+  <!-- クイズカード -->
+  <div class="card" id="quiz-card" style="display:none;">
+    <div class="prog-label"><span id="q-num">1</span> / <span id="q-total">10</span></div>
+    <div class="prog-bar-bg"><div class="prog-bar-fill" id="prog-fill" style="width:0%"></div></div>
+    <div class="cat-pill" id="q-cat">📊 カテゴリ</div>
+    <div class="q-text" id="q-text">読み込み中...</div>
+    <div class="timer-wrap">
+      <div class="timer-bg"><div class="timer-bar" id="timer-bar" style="width:100%;background:var(--green);"></div></div>
+      <div class="timer-txt">⏱ <span id="timer-val">30</span> 秒</div>
+    </div>
+    <div class="choices" id="choices-area"></div>
+    <input type="text" class="input-field" id="text-input" placeholder="答えを半角で入力" autocomplete="off" style="display:none;">
+    <button class="btn btn-check" id="check-btn" onclick="checkAnswer()" style="display:none;">判定する</button>
+    <button class="btn btn-next" id="next-btn" onclick="nextQuestion()">次の問題へ ▶</button>
+    <div class="result-area" id="result-area">
+      <div class="result-hdr" id="result-hdr"></div>
+      <div class="result-exp" id="result-exp"></div>
+    </div>
+  </div>
+
+  <!-- ファイナル -->
+  <div id="final" class="card">
+    <div class="final-badge">🎓 全問完了</div>
+    <div class="final-score" id="final-score">0点</div>
+    <div class="final-grade" id="final-grade"></div>
+    <div class="final-breakdown">
+      <div class="bd-item"><div class="bd-val" style="color:var(--green)" id="bd-c">0</div><div class="bd-lbl">正解</div></div>
+      <div class="bd-item"><div class="bd-val" style="color:var(--red)"   id="bd-w">0</div><div class="bd-lbl">不正解</div></div>
+      <div class="bd-item"><div class="bd-val" style="color:var(--gold)"  id="bd-s">0</div><div class="bd-lbl">スコア</div></div>
+    </div>
+
+    <div id="hof-reg">
+      <div style="font-size:.8em;color:var(--muted);margin-bottom:8px;">📛 殿堂入りに登録する</div>
+      <div class="name-row">
+        <input type="text" class="name-inp" id="hof-name" placeholder="ニックネーム（10文字）" maxlength="10">
+        <button class="btn-reg" onclick="registerHOF()">登録</button>
+      </div>
+    </div>
+
+    <div class="hof-wrap">
+      <div class="hof-ttl">🏆 殿堂入りランキング</div>
+      <div id="hof-list"></div>
+    </div>
+
+    <div class="promo-wrap">
+      <a class="promo-card p-yt" href="https://www.youtube.com/@片野ツール工房" target="_blank" rel="noopener">
+        <div class="p-icon">▶️</div>
+        <div><div class="p-sub">YouTube</div><div class="p-main">片野ツール工房チャンネル</div><div class="p-desc">解説動画・勉強法を毎週配信中！</div></div>
+        <div class="p-arr">›</div>
+      </a>
+      <a class="promo-card p-bt" href="https://hiro3tu.booth.pm" target="_blank" rel="noopener">
+        <div class="p-icon">🛒</div>
+        <div><div class="p-sub">BOOTH</div><div class="p-main">このドリルをBOOTHで購入</div><div class="p-desc">仲間にシェアして一緒に高得点を目指そう！</div></div>
+        <div class="p-arr">›</div>
+      </a>
+    </div>
+
+    <button class="btn btn-retry" onclick="retryQuiz()">🔄 もう一度挑戦</button>
+    <button class="btn btn-back"  onclick="backToSelect()">◀ カテゴリ選択に戻る</button>
+  </div>
+
+  <!-- HOFサイドバー（選択画面） -->
+  <div class="hof-wrap" id="hof-side" style="margin-top:24px;">
+    <div class="hof-ttl">🏆 殿堂入りランキング</div>
+    <div id="hof-side-list"></div>
+  </div>
+
+</div><!-- /wrap -->
+
+<script>
+/* =====================================================
+   問題バンク（全30問）
+   format: { cat, icon, type:'choice'|'text', gen() }
+===================================================== */
+const BANK = [
+
+  /* ── 2進数・16進数 ── */
+  { cat:'2進数・16進数', icon:'🔢',
+    gen(){ const n=Math.floor(Math.random()*20)+10; const b=n.toString(2);
+      let steps=[]; let x=n; while(x>0){steps.push(`${x} ÷ 2 = ${Math.floor(x/2)} … 余り <b>${x%2}</b>`);x=Math.floor(x/2);}
+      return {type:'text',q:`10進数「<b>${n}</b>」を 2進数に変換しなさい。`,a:b,
+        ex:[{n:1,t:'2で割り続けて余りを記録'},{n:2,t:steps.join('<br>　　')},{n:3,t:`余りを下から読む → <b>${b}</b>`}]}; }},
+
+  { cat:'2進数・16進数', icon:'🔢',
+    gen(){ const vals=[{b:'1010',d:10},{b:'1100',d:12},{b:'1111',d:15},{b:'10001',d:17},{b:'11010',d:26}];
+      const v=vals[Math.floor(Math.random()*vals.length)];
+      return {type:'text',q:`2進数「<b>${v.b}</b>」を 10進数に変換しなさい。`,a:v.d.toString(),
+        ex:[{n:1,t:'各桁に2の累乗をかけて合計する'},{n:2,t:`計算すると <b>${v.d}</b>`}]}; }},
+
+  { cat:'2進数・16進数', icon:'🔢',
+    gen(){ const pairs=[{h:'1A',d:26},{h:'2F',d:47},{h:'FF',d:255},{h:'10',d:16},{h:'B4',d:180}];
+      const p=pairs[Math.floor(Math.random()*pairs.length)];
+      return {type:'text',q:`16進数「<b>${p.h}</b>」を 10進数に変換しなさい。`,a:p.d.toString(),
+        ex:[{n:1,t:'A=10,B=11...F=15'},{n:2,t:`各桁×16の累乗を合計 → <b>${p.d}</b>`}]}; }},
+
+  { cat:'2進数・16進数', icon:'🔢',
+    gen(){ const n=Math.floor(Math.random()*14)+2; const b=n.toString(2); const h=n.toString(16).toUpperCase();
+      return {type:'text',q:`10進数「<b>${n}</b>」を 16進数に変換しなさい。(英字は大文字)`,a:h,
+        ex:[{n:1,t:`${n} を16で割る → 余りが16進の各桁`},{n:2,t:`答え → <b>${h}</b>`}]}; }},
+
+  /* ── 画像・音声データ量 ── */
+  { cat:'画像・音声データ', icon:'🖼️',
+    gen(){ const w=[400,640,800][Math.floor(Math.random()*3)]; const h=480;
+      const bits=w*h*24; const mb=Math.round(bits/8/1000000*10)/10;
+      return {type:'text',q:`横<b>${w}</b>×縦<b>${h}</b>ピクセル・24ビットカラー画像のデータ量は何MBですか？（1MB=1,000,000B）`,a:mb.toString(),
+        ex:[{n:1,t:`総ビット: ${w}×${h}×24=${bits.toLocaleString()}bit`},{n:2,t:`÷8 = ${(bits/8).toLocaleString()} B`},{n:3,t:`÷1,000,000 = <b>${mb} MB</b>`}]}; }},
+
+  { cat:'画像・音声データ', icon:'🖼️',
+    gen(){ return {type:'text',q:`横<b>100</b>×縦<b>100</b>ピクセルの<b>グレースケール（8ビット）</b>画像のデータ量は何バイトですか？`,a:'10000',
+      ex:[{n:1,t:'1ピクセル = 8ビット = 1バイト'},{n:2,t:`100×100×1B = <b>10,000 B</b>`}]}; }},
+
+  { cat:'画像・音声データ', icon:'🎵',
+    gen(){ const khz=[44,48][Math.floor(Math.random()*2)]; const bit=16; const ch=2; const sec=60;
+      const mb=Math.round(khz*1000*bit/8*ch*sec/1000000*10)/10;
+      return {type:'text',q:`サンプリング周波数<b>${khz}kHz</b>・量子化ビット数<b>${bit}bit</b>・<b>ステレオ（2ch）</b>の音声を<b>1分間</b>録音すると何MBになりますか？（1MB=1,000,000B）`,a:mb.toString(),
+        ex:[{n:1,t:`1秒あたり: ${khz}k×${bit}÷8×2 = ${khz*1000*bit/8*ch}B`},{n:2,t:`60秒分: ×60 = ${khz*1000*bit/8*ch*60}B`},{n:3,t:`MB: ÷1,000,000 = <b>${mb} MB</b>`}]}; }},
+
+  { cat:'画像・音声データ', icon:'🎵',
+    gen(){ return {type:'choice',q:`音声のデジタル化で「音の大きさの段階数」を決める操作はどれですか？`,
+      choices:['標本化（サンプリング）','量子化','符号化','圧縮'],a:'量子化',
+      ex:[{n:1,t:'標本化：時間軸を細かく区切る'},{n:2,t:'<b>量子化</b>：各時点の音量を段階に当てはめる'},{n:3,t:'符号化：2進数に変換する'}]}; }},
+
+  /* ── ネットワーク計算 ── */
+  { cat:'ネットワーク', icon:'🌐',
+    gen(){ const speed=[100,200,400][Math.floor(Math.random()*3)]; const size=speed/8;
+      return {type:'text',q:`<b>${speed}Mbps</b>の回線で<b>${size}MB</b>のデータを送るのに何秒かかりますか？`,a:'1',
+        ex:[{n:1,t:`${size}MB × 8 = ${speed}Mbit`},{n:2,t:`${speed}Mbit ÷ ${speed}Mbps = <b>1秒</b>`}]}; }},
+
+  { cat:'ネットワーク', icon:'🌐',
+    gen(){ return {type:'text',q:`1Gbpsは何Mbpsですか？`,a:'1000',
+      ex:[{n:1,t:'G（ギガ）= 1,000倍'},{n:2,t:`1Gbps = 1×1000 = <b>1000 Mbps</b>`}]}; }},
+
+  { cat:'ネットワーク', icon:'🌐',
+    gen(){ return {type:'choice',q:`IPアドレスを人間が読みやすいドメイン名に変換する仕組みは何ですか？`,
+      choices:['DHCP','DNS','HTTP','FTP'],a:'DNS',
+      ex:[{n:1,t:'DNS（Domain Name System）がアドレスを変換'},{n:2,t:'例：www.example.com → 203.0.113.0'}]}; }},
+
+  { cat:'ネットワーク', icon:'🌐',
+    gen(){ const mb=240; const speed=8; const sec=mb*8/speed;
+      return {type:'text',q:`<b>${speed}Mbps</b>の回線で<b>${mb}MB</b>のファイルをダウンロードするのに何秒かかりますか？`,a:sec.toString(),
+        ex:[{n:1,t:`${mb}MB × 8 = ${mb*8}Mbit`},{n:2,t:`${mb*8}Mbit ÷ ${speed}Mbps = <b>${sec}秒</b>`}]}; }},
+
+  /* ── Python・プログラミング ── */
+  { cat:'Python・プログラム', icon:'🐍',
+    gen(){ return {type:'text',q:`Pythonの <code>range(1, 5)</code> で繰り返される<b>回数</b>は？`,a:'4',
+      ex:[{n:1,t:'range(開始, 終了) は終了を含まない'},{n:2,t:'1,2,3,4 → <b>4回</b>'}]}; }},
+
+  { cat:'Python・プログラム', icon:'🐍',
+    gen(){ return {type:'text',q:`以下のコードを実行した後の <code>x</code> の値は？<br><code>x = 3<br>x = x * x + 1</code>`,a:'10',
+      ex:[{n:1,t:'右辺: 3×3+1 = 10'},{n:2,t:`x に 10 を代入 → <b>10</b>`}]}; }},
+
+  { cat:'Python・プログラム', icon:'🐍',
+    gen(){ return {type:'choice',q:`Pythonでリストの要素数を取得する関数は？`,
+      choices:['count()','size()','len()','num()'],a:'len()',
+      ex:[{n:1,t:'<b>len()</b> がリストや文字列の長さを返す'},{n:2,t:'例：len([1,2,3]) → 3'}]}; }},
+
+  { cat:'Python・プログラム', icon:'🐍',
+    gen(){ return {type:'text',q:`<code>i = 0</code> から始めて <code>i &lt; 5</code> の条件でwhile文を実行すると、ループは何回繰り返されますか？`,a:'5',
+      ex:[{n:1,t:'i = 0,1,2,3,4 のとき条件が成立'},{n:2,t:`合計 <b>5回</b> 実行される`}]}; }},
+
+  /* ── 論理回路 ── */
+  { cat:'論理回路', icon:'⚡',
+    gen(){ return {type:'choice',q:`A=1, B=0 のとき、<b>OR回路</b>の出力は？`,
+      choices:['0','1'],a:'1',
+      ex:[{n:1,t:'ORは「どちらか一方でも1なら1」'},{n:2,t:`A=1 → <b>出力=1</b>`}]}; }},
+
+  { cat:'論理回路', icon:'⚡',
+    gen(){ return {type:'choice',q:`A=1 のとき、<b>NOT回路</b>の出力は？`,
+      choices:['0','1'],a:'0',
+      ex:[{n:1,t:'NOTは入力を反転する'},{n:2,t:`1 → <b>0</b>`}]}; }},
+
+  { cat:'論理回路', icon:'⚡',
+    gen(){ return {type:'choice',q:`A=1, B=1 のとき、<b>NAND回路</b>の出力は？`,
+      choices:['0','1'],a:'0',
+      ex:[{n:1,t:'NANDはANDの反転: 両方1のときだけ0'},{n:2,t:`A=1,B=1 → AND=1 → NOT → <b>0</b>`}]}; }},
+
+  /* ── データベース ── */
+  { cat:'データベース', icon:'🗄️',
+    gen(){ return {type:'choice',q:`関係データベースで「表」のことを何といいますか？`,
+      choices:['フィールド','レコード','テーブル','クエリ'],a:'テーブル',
+      ex:[{n:1,t:'関係DBの構成: <b>テーブル</b>（表）> レコード（行）> フィールド（列）'}]}; }},
+
+  { cat:'データベース', icon:'🗄️',
+    gen(){ return {type:'choice',q:`SQLで「データを取り出す」命令はどれですか？`,
+      choices:['INSERT','UPDATE','SELECT','DELETE'],a:'SELECT',
+      ex:[{n:1,t:'<b>SELECT</b>：データ取得'},{n:2,t:'INSERT：追加 / UPDATE：更新 / DELETE：削除'}]}; }},
+
+  { cat:'データベース', icon:'🗄️',
+    gen(){ return {type:'choice',q:`SQLで「テーブルから重複を除いて取得する」キーワードは？`,
+      choices:['DISTINCT','UNIQUE','GROUP','FILTER'],a:'DISTINCT',
+      ex:[{n:1,t:'<b>SELECT DISTINCT 列名 FROM テーブル名</b>'},{n:2,t:'DISTINCTが重複を排除して1件ずつ返す'}]}; }},
+
+  { cat:'データベース', icon:'🗄️',
+    gen(){ return {type:'choice',q:`テーブルを結合するSQL命令はどれですか？`,
+      choices:['MERGE','CONNECT','JOIN','LINK'],a:'JOIN',
+      ex:[{n:1,t:'<b>JOIN</b> で複数のテーブルを結合できる'},{n:2,t:'例：SELECT * FROM A JOIN B ON A.id = B.id'}]}; }},
+
+  { cat:'データベース', icon:'🗄️',
+    gen(){ return {type:'choice',q:`テーブル内で各行を一意に識別する列を何といいますか？`,
+      choices:['外部キー','主キー','インデックス','属性'],a:'主キー',
+      ex:[{n:1,t:'<b>主キー（Primary Key）</b>：重複・NULLが禁止'},{n:2,t:'外部キー：他テーブルの主キーを参照する列'}]}; }},
+
+  { cat:'データベース', icon:'🗄️',
+    gen(){ return {type:'choice',q:`SQLで「条件に一致する行を絞り込む」句はどれですか？`,
+      choices:['HAVING','ORDER BY','WHERE','GROUP BY'],a:'WHERE',
+      ex:[{n:1,t:'<b>WHERE</b> で行を条件フィルタリング'},{n:2,t:'例：SELECT * FROM 生徒 WHERE 点数 >= 80'}]}; }},
+
+  /* ── アルゴリズム ── */
+  { cat:'アルゴリズム', icon:'🔁',
+    gen(){ return {type:'choice',q:`フローチャートで「条件分岐」を表す図形は？`,
+      choices:['長方形','ひし形（菱形）','楕円','平行四辺形'],a:'ひし形（菱形）',
+      ex:[{n:1,t:'<b>ひし形</b>：条件分岐（Yes/No）'},{n:2,t:'長方形：処理 / 楕円：開始・終了 / 平行四辺形：入出力'}]}; }},
+
+  { cat:'アルゴリズム', icon:'🔁',
+    gen(){ return {type:'text',q:`以下のコードを実行した後の <code>goukei</code> の値は？<br><code>goukei = 0<br>for i in range(1, 4):<br>&nbsp;&nbsp;goukei = goukei + i</code>`,a:'6',
+      ex:[{n:1,t:'i = 1,2,3 を順に goukei に足す'},{n:2,t:'0+1+2+3 = <b>6</b>'}]}; }},
+
+  { cat:'アルゴリズム', icon:'🔁',
+    gen(){ return {type:'choice',q:`データを小さい順（または大きい順）に並べ替える操作を何といいますか？`,
+      choices:['サーチ','ソート','マージ','スタック'],a:'ソート',
+      ex:[{n:1,t:'<b>ソート（整列）</b>：順序に並べ替える処理'},{n:2,t:'有名なアルゴリズム：バブルソート・選択ソート'}]}; }},
+
+  { cat:'アルゴリズム', icon:'🔁',
+    gen(){ return {type:'choice',q:`順番に1つずつ探す探索アルゴリズムを何といいますか？`,
+      choices:['二分探索','線形探索（逐次探索）','ハッシュ探索','木構造探索'],a:'線形探索（逐次探索）',
+      ex:[{n:1,t:'<b>線形探索</b>：先頭から順番に比較していく'},{n:2,t:'二分探索：ソート済みデータを半分ずつ絞り込む'}]}; }},
+
+  { cat:'アルゴリズム', icon:'🔁',
+    gen(){ return {type:'text',q:`以下のコードで <code>ans</code> の最終的な値は？<br><code>ans = 1<br>for i in range(1, 4):<br>&nbsp;&nbsp;ans = ans * 2</code>`,a:'8',
+      ex:[{n:1,t:'i=1: ans=1×2=2'},{n:2,t:'i=2: ans=2×2=4'},{n:3,t:`i=3: ans=4×2=<b>8</b>`}]}; }},
+];
+
+/* カテゴリ一覧 */
+const CATS = [
+  { name:'2進数・16進数',  icon:'🔢', count:4 },
+  { name:'画像・音声データ',icon:'🖼️', count:4 },
+  { name:'ネットワーク',   icon:'🌐', count:4 },
+  { name:'Python・プログラム',icon:'🐍',count:4 },
+  { name:'論理回路',       icon:'⚡', count:3 },
+  { name:'データベース',   icon:'🗄️', count:6 },
+  { name:'アルゴリズム',   icon:'🔁', count:5 },
+];
+
+/* ===================== STATE ===================== */
+let selectedCats = new Set();
+let quizPool = [];
+let qIdx = 0;
+let correct = 0, wrong = 0, score = 0;
+let timeLeft = 30;
+let timerInt = null;
+let answered = false;
+let curProb = null;
+
+/* ===================== INIT ===================== */
+function init(){
+  renderCatGrid();
+  renderHOF('hof-side-list');
+}
+
+function renderCatGrid(){
+  const grid = document.getElementById('cat-grid');
+  grid.innerHTML = CATS.map((c,i) => `
+    <button class="cat-btn" onclick="toggleCat(${i})" id="cat-btn-${i}">
+      <div class="icon">${c.icon}</div>
+      <div class="name">${c.name}</div>
+      <div class="cnt">${c.count}問収録</div>
+    </button>`).join('');
+}
+
+function toggleCat(i){
+  const btn = document.getElementById(`cat-btn-${i}`);
+  const name = CATS[i].name;
+  if(selectedCats.has(name)){ selectedCats.delete(name); btn.classList.remove('selected'); }
+  else { selectedCats.add(name); btn.classList.add('selected'); }
+  document.getElementById('start-btn').disabled = selectedCats.size === 0;
+}
+
+/* ===================== QUIZ ===================== */
+function startQuiz(){
+  // 選択カテゴリから問題を収集してシャッフル
+  quizPool = BANK.filter(b => selectedCats.has(b.cat));
+  shuffle(quizPool);
+  qIdx=0; correct=0; wrong=0; score=0;
+  updateHUD();
+
+  document.getElementById('cat-select-screen').style.display='none';
+  document.getElementById('hof-side').style.display='none';
+  document.getElementById('hud').style.display='flex';
+  document.getElementById('quiz-card').style.display='block';
+  loadQuestion();
+}
+
+function loadQuestion(){
+  answered=false;
+  curProb = quizPool[qIdx].gen();
+
+  const total = quizPool.length;
+  document.getElementById('q-num').textContent   = qIdx+1;
+  document.getElementById('q-total').textContent = total;
+  document.getElementById('prog-fill').style.width = ((qIdx+1)/total*100)+'%';
+  document.getElementById('q-cat').innerHTML = quizPool[qIdx].icon+' '+quizPool[qIdx].cat;
+  document.getElementById('q-text').innerHTML = curProb.q;
+  document.getElementById('hv-q').textContent = qIdx+1;
+
+  // 結果リセット
+  document.getElementById('result-area').style.display='none';
+  document.getElementById('next-btn').style.display='none';
+
+  // 選択肢 or テキスト入力
+  const ca = document.getElementById('choices-area');
+  const ti = document.getElementById('text-input');
+  const cb = document.getElementById('check-btn');
+
+  if(curProb.type==='choice'){
+    ca.style.display='flex';
+    ti.style.display='none';
+    cb.style.display='none';
+    const opts = shuffle([...curProb.choices]);
+    const labels=['A','B','C','D'];
+    ca.innerHTML = opts.map((o,i)=>`
+      <button class="choice-btn" onclick="selectChoice(this,'${o.replace(/'/g,"\\'")}')">
+        <span class="choice-label">${labels[i]}</span>${o}
+      </button>`).join('');
+  } else {
+    ca.style.display='none';
+    ti.style.display='block';
+    cb.style.display='block';
+    ti.value=''; ti.disabled=false; ti.focus();
+  }
+  startTimer();
+}
+
+function selectChoice(btn, val){
+  if(answered) return;
+  clearInterval(timerInt);
+  answered=true;
+
+  const isOk = val===curProb.a;
+  if(isOk){ correct++; score+=10+Math.ceil(timeLeft/3); }
+  else     { wrong++; }
+  updateHUD();
+
+  // ボタン色付け
+  document.querySelectorAll('.choice-btn').forEach(b=>{
+    b.disabled=true;
+    const v=b.textContent.replace(/^[ABCD]/,'').trim();
+    if(v===curProb.a) b.classList.add('correct-choice');
+    else if(b===btn && !isOk) b.classList.add('wrong-choice');
+  });
+  showResult(isOk, null);
+}
+
+function checkAnswer(){
+  if(answered) return;
+  const v=document.getElementById('text-input').value.trim();
+  if(!v) return;
+  clearInterval(timerInt);
+  answered=true;
+  const isOk = v===curProb.a;
+  if(isOk){ correct++; score+=10+Math.ceil(timeLeft/3); }
+  else     { wrong++; }
+  updateHUD();
+  document.getElementById('text-input').disabled=true;
+  document.getElementById('check-btn').style.display='none';
+  showResult(isOk, null);
+}
+
+function showResult(isOk, msg){
+  document.getElementById('next-btn').style.display='block';
+  const area=document.getElementById('result-area');
+  const hdr =document.getElementById('result-hdr');
+  const exp =document.getElementById('result-exp');
+  area.style.display='block';
+  if(isOk){
+    hdr.className='result-hdr rh-correct';
+    hdr.innerHTML='✅ 正解！';
+    launchConfetti(35);
+  } else {
+    hdr.className='result-hdr rh-wrong';
+    hdr.innerHTML=msg||`❌ 不正解 &nbsp;正解は「<b>${curProb.a}</b>」`;
+  }
+  exp.innerHTML=(curProb.ex||[]).map(s=>`<div class="step"><div class="step-n">${s.n}</div><div>${s.t}</div></div>`).join('');
+}
+
+function nextQuestion(){
+  qIdx++;
+  if(qIdx>=quizPool.length){ showFinal(); }
+  else { loadQuestion(); }
+}
+
+/* ===================== TIMER ===================== */
+function startTimer(){
+  clearInterval(timerInt);
+  timeLeft=30;
+  updateTimerUI();
+  timerInt=setInterval(()=>{
+    timeLeft--;
+    updateTimerUI();
+    if(timeLeft<=0){ clearInterval(timerInt); timeUp(); }
+  },1000);
+}
+function updateTimerUI(){
+  const r=timeLeft/30;
+  const bar=document.getElementById('timer-bar');
+  document.getElementById('timer-val').textContent=timeLeft;
+  bar.style.width=(r*100)+'%';
+  bar.style.background=r>0.5?'var(--green)':r>0.25?'var(--gold)':'var(--red)';
+}
+function timeUp(){
+  if(answered) return;
+  answered=true; wrong++; updateHUD();
+  document.querySelectorAll('.choice-btn').forEach(b=>b.disabled=true);
+  document.getElementById('text-input').disabled=true;
+  document.getElementById('check-btn').style.display='none';
+  showResult(false,'⏰ 時間切れ！正解は「<b>'+curProb.a+'</b>」');
+}
+
+/* ===================== HUD ===================== */
+function updateHUD(){
+  document.getElementById('hv-c').textContent=correct;
+  document.getElementById('hv-w').textContent=wrong;
+  document.getElementById('hv-s').textContent=score;
+}
+
+/* ===================== FINAL ===================== */
+function showFinal(){
+  document.getElementById('quiz-card').style.display='none';
+  document.getElementById('hud').style.display='none';
+  const f=document.getElementById('final');
+  f.style.display='block';
+  document.getElementById('final-score').textContent=score+'点';
+  document.getElementById('bd-c').textContent=correct;
+  document.getElementById('bd-w').textContent=wrong;
+  document.getElementById('bd-s').textContent=score;
+  const total=quizPool.length;
+  const pct=Math.round(correct/total*100);
+  let g,msg;
+  if(pct>=90){g='🏆 完璧！受験準備OK！';msg='全問ほぼ正解です！この調子で本番も突破できます。';}
+  else if(pct>=70){g='💎 優秀！あと一息！';msg='苦手分野を繰り返し練習しましょう。もう一度挑戦！';}
+  else if(pct>=50){g='⭐ 半分超え！頑張れ！';msg='基礎は固まりつつあります。YouTube解説も活用しよう。';}
+  else {g='💪 まだまだこれから！';msg='焦らず繰り返しが大事。解説をよく読んで再挑戦！';}
+  document.getElementById('final-grade').textContent=g+`（正答率 ${pct}%）`;
+  document.getElementById('final-score').nextElementSibling.textContent=g+`（正答率 ${pct}%）`;
+  document.getElementById('final-grade').textContent=msg;
+  renderHOF('hof-list');
+  launchConfetti(70);
+}
+
+function retryQuiz(){
+  document.getElementById('final').style.display='none';
+  document.getElementById('hud').style.display='flex';
+  document.getElementById('quiz-card').style.display='block';
+  shuffle(quizPool);
+  qIdx=0; correct=0; wrong=0; score=0;
+  updateHUD(); loadQuestion();
+}
+function backToSelect(){
+  document.getElementById('final').style.display='none';
+  document.getElementById('cat-select-screen').style.display='block';
+  document.getElementById('hof-side').style.display='block';
+  renderHOF('hof-side-list');
+}
+
+/* ===================== HOF ===================== */
+const HOF_KEY='jyoho1_premium_hof_v1';
+function getHOF(){ try{return JSON.parse(localStorage.getItem(HOF_KEY)||'[]');}catch{return[];} }
+function saveHOF(d){ localStorage.setItem(HOF_KEY,JSON.stringify(d)); }
+function registerHOF(){
+  const name=document.getElementById('hof-name').value.trim();
+  if(!name){alert('ニックネームを入力してください');return;}
+  const hof=getHOF();
+  hof.push({name,score,correct,date:new Date().toLocaleDateString('ja-JP')});
+  hof.sort((a,b)=>b.score-a.score);
+  saveHOF(hof.slice(0,10));
+  document.getElementById('hof-reg').innerHTML='<div style="color:var(--green);font-weight:700;padding:10px 0;">✅ 殿堂入り登録完了！</div>';
+  renderHOF('hof-list');
+}
+function renderHOF(elId){
+  const hof=getHOF();
+  const el=document.getElementById(elId);
+  if(!el) return;
+  const medals=['🥇','🥈','🥉'];
+  el.innerHTML=hof.length===0
+    ?'<div class="hof-empty">まだ記録がありません</div>'
+    :hof.slice(0,5).map((e,i)=>`
+      <div class="hof-row">
+        <div class="hof-rank r${i+1}">${medals[i]||(i+1)}</div>
+        <div class="hof-name">${e.name}</div>
+        <div class="hof-sc">${e.score}pt</div>
+        <div class="hof-dt">${e.date}</div>
+      </div>`).join('');
+}
+
+/* ===================== CONFETTI ===================== */
+function launchConfetti(n=40){
+  const cv=document.getElementById('confetti-canvas');
+  const ctx=cv.getContext('2d');
+  cv.width=innerWidth; cv.height=innerHeight;
+  const cols=['#7c6af7','#f5c842','#34d98b','#f0506e','#38bdf8','#ffffff'];
+  const ps=Array.from({length:n},()=>({
+    x:Math.random()*cv.width,y:Math.random()*cv.height*.3-cv.height*.3,
+    r:Math.random()*6+3,color:cols[Math.floor(Math.random()*cols.length)],
+    tilt:0,ta:0,ts:Math.random()*.1+.05,sp:Math.random()*3+1
+  }));
+  let fr=0;
+  const draw=()=>{
+    ctx.clearRect(0,0,cv.width,cv.height);
+    ps.forEach(p=>{
+      ctx.beginPath();ctx.ellipse(p.x,p.y,p.r,p.r*.5,p.tilt,0,Math.PI*2);
+      ctx.fillStyle=p.color;ctx.fill();
+      p.y+=p.sp;p.ta+=p.ts;p.tilt=Math.sin(p.ta)*12;
+      p.x+=Math.sin(fr/30)*.5;
+    });
+    fr++;
+    if(fr<160) requestAnimationFrame(draw);
+    else ctx.clearRect(0,0,cv.width,cv.height);
+  };
+  draw();
+}
+
+/* ===================== UTIL ===================== */
+function shuffle(a){ for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a; }
+
+/* Enter key */
+document.addEventListener('keydown',e=>{ if(e.key==='Enter') checkAnswer(); });
+
+checkPassword();
+
+function checkPassword() {
+  const CORRECT = "jyoho1-drill";
+  const PW_KEY  = "jyoho1_pw_ok";
+
+  // すでに認証済みならそのまま起動
+  if (localStorage.getItem(PW_KEY) === "1") {
+    init();
+    return;
+  }
+
+  // パスワード画面を表示
+  document.body.innerHTML = `
+  <div style="
+    font-family:'Zen Kaku Gothic New',sans-serif;
+    background:#07080f;color:#e2e4f0;
+    min-height:100vh;display:flex;
+    align-items:center;justify-content:center;
+    padding:20px;">
+    <div style="max-width:360px;width:100%;text-align:center;">
+      <div style="font-size:2.5em;margin-bottom:16px;">🔐</div>
+      <h2 style="font-size:1.3em;font-weight:900;
+        background:linear-gradient(135deg,#fff,#7c6af7);
+        -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+        margin-bottom:8px;">情報Ⅰ 文系最速攻略ドリル</h2>
+      <p style="font-size:.8em;color:#6b7099;margin-bottom:28px;">有料版・全30問</p>
+      <p style="font-size:.85em;color:#6b7099;margin-bottom:12px;">
+        BOOTHご購入時のメールに記載されている<br>パスワードを入力してください</p>
+      <input id="pw-input" type="password"
+        placeholder="パスワードを入力"
+        style="width:100%;padding:14px;font-size:1em;
+          background:#0e1018;color:#e2e4f0;
+          border:2px solid #1f2235;border-radius:10px;
+          outline:none;text-align:center;margin-bottom:10px;
+          font-family:'JetBrains Mono',monospace;"
+        onkeydown="if(event.key==='Enter')submitPW()">
+      <div id="pw-err" style="color:#f0506e;font-size:.82em;min-height:20px;margin-bottom:10px;"></div>
+      <button onclick="submitPW()"
+        style="width:100%;padding:14px;border:none;border-radius:10px;
+          background:linear-gradient(135deg,#5548d9,#7c6af7);
+          color:#fff;font-weight:900;font-size:1em;cursor:pointer;
+          font-family:'Zen Kaku Gothic New',sans-serif;">
+        ▶ 入力する
+      </button>
+      <p style="font-size:.75em;color:#6b7099;margin-top:20px;">
+        パスワードはBOOTH購入完了メールに記載されています。<br>
+        ご不明の場合はYouTubeコメント欄よりお問い合わせください。
+      </p>
+    </div>
+  </div>`;
+  document.querySelector('#pw-input').focus();
+}
+
+function submitPW() {
+  const CORRECT = "jyoho1-drill";
+  const PW_KEY  = "jyoho1_pw_ok";
+  const val = document.querySelector('#pw-input').value.trim();
+  if (val === CORRECT) {
+    localStorage.setItem(PW_KEY, "1");
+    location.reload();
+  } else {
+    document.querySelector('#pw-err').textContent = "❌ パスワードが違います。もう一度確認してください。";
+  }
+}
+</script>
+</body>
+</html>
